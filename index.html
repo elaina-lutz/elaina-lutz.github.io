@@ -4,688 +4,653 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elaina Lutz | ECE Engineering Portfolio</title>
+  <meta name="description" content="Elaina (Ellie) Lutz — Electrical & Computer Engineering at Temple University. Power systems, embedded systems, and machine learning.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    /* Reset + base styles */
+    :root {
+      --blush:   #fff6f7;   /* page background */
+      --petal:   #fde4ea;   /* light pink surfaces */
+      --rose:    #f6b9c8;   /* mid pink */
+      --pink:    #e8557f;   /* bright pink accent */
+      --wine:    #8e1b34;   /* dark red */
+      --ink:     #2b1218;   /* text */
+      --muted:   #6f5258;   /* secondary text */
+      --line:    #f1cdd6;   /* hairlines */
+      --serif: 'Fraunces', Georgia, serif;
+      --sans:  'Inter', system-ui, sans-serif;
+      --mono:  'JetBrains Mono', ui-monospace, monospace;
+    }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', sans-serif;
-      background: #0a0e27;
-      color: #e0e0e0;
-      line-height: 1.6;
-      padding-top: 70px;
+      font-family: var(--sans);
+      background: var(--blush);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
     }
+    ::selection { background: var(--rose); color: var(--wine); }
+    a { color: var(--wine); text-decoration-color: var(--rose); text-underline-offset: 3px; }
+    a:hover { color: var(--pink); }
 
-    /* Header */
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+    .mono { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; }
+
+    /* ---------- Nav ---------- */
     header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      background: rgba(10, 14, 39, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 2px solid #ff1b6d;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 50px;
-      z-index: 1000;
-      box-shadow: 0 4px 20px rgba(255, 27, 109, 0.1);
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 246, 247, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo {
+      font-family: var(--serif); font-size: 1.35rem; font-weight: 600;
+      color: var(--wine); text-decoration: none; letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--pink); }
+    nav { display: flex; gap: 26px; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; }
+    nav a:hover { color: var(--wine); }
+    nav a.btn {
+      color: var(--blush); background: var(--wine);
+      padding: 7px 16px; border-radius: 999px;
+    }
+    nav a.btn:hover { background: var(--pink); color: #fff; }
+    .hdr-resume {
+      display: none; color: var(--blush); background: var(--wine); text-decoration: none;
+      padding: 7px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 500;
     }
 
-    header h1 {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: #ffffff;
-      font-family: 'Space Grotesk', sans-serif;
-      letter-spacing: -0.5px;
+    /* ---------- Hero ---------- */
+    .hero { padding: 84px 0 40px; position: relative; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; }
+    .eyebrow { color: var(--pink); margin-bottom: 18px; display: inline-flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 4px var(--petal); }
+    .hero h1 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(3rem, 7vw, 5.4rem); line-height: 1.02; letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+    .hero h1 em { font-style: italic; color: var(--wine); }
+    .hero .lede { margin-top: 22px; font-size: 1.12rem; color: var(--muted); max-width: 34em; }
+    .hero .lede strong { color: var(--ink); font-weight: 600; }
+
+    .stats { display: flex; gap: 0; margin-top: 34px; border: 1px solid var(--line); border-radius: 14px; background: #fff; width: fit-content; }
+    .stat { padding: 14px 22px; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: none; }
+    .stat b { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--wine); line-height: 1.1; }
+    .stat span { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+
+    .portrait { position: relative; justify-self: center; width: min(320px, 80%); }
+    .portrait::before {
+      content: ''; position: absolute; inset: 18px -18px -18px 18px;
+      border-radius: 200px 200px 24px 24px; background: var(--rose);
+    }
+    .portrait::after {
+      content: ''; position: absolute; width: 90px; height: 90px; right: -34px; top: 26px;
+      border-radius: 50%; background: var(--wine);
+    }
+    .portrait img {
+      position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 4 / 5;
+      object-fit: cover; border-radius: 200px 200px 24px 24px; border: 6px solid #fff;
+      background: var(--petal);
+    }
+    .portrait .tag {
+      position: absolute; z-index: 2; left: -26px; bottom: 30px;
+      background: #fff; border: 1px solid var(--line); border-radius: 999px;
+      padding: 8px 14px; color: var(--wine); box-shadow: 0 6px 18px rgba(142, 27, 52, 0.08);
     }
 
-    nav a {
-      margin-left: 25px;
-      text-decoration: none;
-      color: #b0b0b0;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: all 0.3s;
-      position: relative;
-    }
+    /* signal trace */
+    .trace { display: block; width: 100%; height: 90px; margin-top: 48px; }
+    .trace path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .trace .a { stroke: var(--wine); stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: draw 2.6s ease-out forwards; }
+    .trace .b { stroke: var(--rose); stroke-width: 1.5; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .trace .a { animation: none; stroke-dashoffset: 0; } html { scroll-behavior: auto; } }
 
-    nav a::after {
-      content: '';
-      position: absolute;
-      bottom: -5px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: #ff1b6d;
-      transition: width 0.3s;
-    }
+    /* ---------- Sections ---------- */
+    section { padding: 72px 0; scroll-margin-top: 50px; }
+    .sec-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 40px; }
+    .sec-head .num { color: var(--pink); }
+    .sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.025em; }
+    .sec-head h2 em { color: var(--wine); }
+    .sec-head .rule { flex: 1; height: 14px; align-self: center; }
+    .sec-head .rule path { fill: none; stroke: var(--rose); stroke-width: 1.5; stroke-linejoin: round; }
 
-    nav a:hover {
-      color: #ff1b6d;
+    /* About */
+    .about { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; }
+    .about p { font-size: 1.06rem; color: var(--muted); margin-bottom: 16px; }
+    .about p:first-child { font-family: var(--serif); font-size: 1.3rem; line-height: 1.5; color: var(--ink); }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px;
     }
-
-    nav a:hover::after {
-      width: 100%;
+    .edu h3 { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; line-height: 1.3; margin: 8px 0 6px; }
+    .edu .school { color: var(--wine); font-weight: 600; font-size: 0.95rem; }
+    .edu .meta { color: var(--muted); font-size: 0.88rem; }
+    .edu .gpa {
+      display: inline-block; margin: 16px 0 14px; background: var(--wine); color: var(--blush);
+      padding: 5px 12px; border-radius: 999px;
     }
+    .edu dl { font-size: 0.88rem; color: var(--muted); }
+    .edu dt { color: var(--ink); font-weight: 600; margin-top: 10px; }
 
-    /* Hero Section */
-    .hero {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 40px;
-      padding: 80px 50px;
-      background: linear-gradient(135deg, rgba(10, 14, 39, 1) 0%, rgba(20, 25, 55, 1) 50%, rgba(10, 14, 39, 1) 100%);
-      position: relative;
-      overflow: hidden;
+    /* Experience timeline */
+    .timeline { position: relative; padding-left: 34px; }
+    .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--wine), var(--rose)); }
+    .job { position: relative; display: grid; grid-template-columns: 190px 1fr; gap: 28px; padding: 0 0 38px; }
+    .job::before {
+      content: ''; position: absolute; left: -34px; top: 6px; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--blush); border: 2px solid var(--wine);
     }
+    .job.now::before { background: var(--pink); border-color: var(--pink); box-shadow: 0 0 0 5px var(--petal); }
+    .job .when { color: var(--muted); padding-top: 3px; }
+    .job .when .pill { display: inline-block; margin-top: 6px; background: var(--petal); color: var(--wine); border-radius: 999px; padding: 2px 10px; }
+    .job h3 { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; letter-spacing: -0.01em; }
+    .job .org { color: var(--wine); font-weight: 500; font-size: 0.93rem; margin-bottom: 8px; }
+    .job p { color: var(--muted); font-size: 0.97rem; max-width: 44em; }
 
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -10%;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(255, 27, 109, 0.1) 0%, transparent 70%);
-      border-radius: 50%;
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+    .proj {
+      background: #fff; border: 1.5px solid var(--ink); border-radius: 16px; padding: 24px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 5px 5px 0 var(--rose);
+      transition: transform .2s ease, box-shadow .2s ease;
     }
-
-    .hero-img {
-      width: 200px;
-      height: 200px;
-      border-radius: 50%;
-      border: 4px solid #ff1b6d;
-      object-fit: cover;
-      box-shadow: 0 0 30px rgba(255, 27, 109, 0.3), 0 0 60px rgba(255, 27, 109, 0.15);
-      position: relative;
-      z-index: 1;
+    .proj:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--wine); }
+    .proj.feature { grid-column: span 2; background: var(--petal); }
+    .proj .top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
+    .proj .top .idx { color: var(--pink); }
+    .proj h3 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; letter-spacing: -0.015em; line-height: 1.25; }
+    .proj p { color: var(--muted); font-size: 0.93rem; flex-grow: 1; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .chip {
+      font-family: var(--mono); font-size: 0.72rem; color: var(--wine);
+      background: var(--blush); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
     }
+    .proj.feature .chip { background: #fff; }
 
-    .hero-text {
-      max-width: 650px;
-      position: relative;
-      z-index: 1;
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #fff; }
+    .skill { padding: 26px 24px; border-right: 1px solid var(--line); }
+    .skill:last-child { border-right: none; }
+    .skill h3 { color: var(--pink); font-weight: 500; margin-bottom: 14px; text-transform: uppercase; }
+    .skill ul { list-style: none; }
+    .skill li { font-size: 0.93rem; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+    .skill li:last-child { border-bottom: none; }
+
+    /* Leadership */
+    .lead { border-top: 1px solid var(--ink); }
+    .lead-row {
+      display: grid; grid-template-columns: 1.4fr 1fr 220px; gap: 20px; align-items: baseline;
+      padding: 20px 6px; border-bottom: 1px solid var(--line); transition: background .2s;
     }
+    .lead-row:hover { background: var(--petal); }
+    .lead-row h3 { font-family: var(--serif); font-weight: 400; font-size: 1.2rem; }
+    .lead-row .role { color: var(--wine); font-weight: 600; font-size: 0.95rem; }
+    .lead-row .role small { display: block; font-weight: 400; color: var(--muted); font-size: 0.82rem; }
+    .lead-row .dates { color: var(--muted); text-align: right; }
 
-    .hero-text h2 {
-      font-size: 3rem;
-      margin-bottom: 15px;
-      color: #ffffff;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      letter-spacing: -1px;
+    /* Off the clock */
+    .fun { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .fun-card {
+      display: flex; align-items: center; gap: 14px;
+      background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 10px 20px 10px 10px;
+      transform: rotate(var(--r, 0deg)); transition: transform .25s ease, box-shadow .25s ease;
+      box-shadow: 0 6px 16px rgba(142, 27, 52, 0.06);
     }
-
-    .hero-text .tagline {
-      font-size: 1.15rem;
-      color: #ff1b6d;
-      font-weight: 600;
-      margin-bottom: 20px;
-      letter-spacing: 0.5px;
+    .fun-card:nth-child(1) { --r: -1.5deg; }
+    .fun-card:nth-child(2) { --r: 1deg; background: var(--petal); }
+    .fun-card:nth-child(3) { --r: -0.8deg; }
+    .fun-card:nth-child(4) { --r: 1.5deg; background: var(--petal); }
+    .fun-card:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 0 12px 24px rgba(142, 27, 52, 0.12); }
+    .fun-card .icon {
+      flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--blush); border: 1.5px solid var(--rose);
+      display: grid; place-items: center;
     }
+    .fun-card:nth-child(even) .icon { background: #fff; }
+    .fun-card svg { width: 30px; height: 30px; fill: none; stroke: var(--wine); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .fun-card svg .fill { fill: var(--pink); stroke: none; }
+    .fun-card h3 { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; line-height: 1.2; }
 
-    .hero-text p {
-      font-size: 1.05rem;
-      color: #c0c0c0;
-      line-height: 1.8;
+    /* Contact */
+    .contact {
+      background: var(--wine); color: var(--petal); border-radius: 28px; padding: 64px 56px;
+      position: relative; overflow: hidden;
     }
-
-    /* Sections */
-    section {
-      max-width: 1000px;
-      margin: 100px auto;
-      padding: 0 20px;
+    .contact::after {
+      content: ''; position: absolute; right: -80px; top: -80px; width: 280px; height: 280px;
+      border-radius: 50%; background: var(--pink); opacity: .35;
     }
-
-    section h3 {
-      font-size: 2.2rem;
-      margin-bottom: 30px;
-      color: #ffffff;
-      border-bottom: 3px solid #ff1b6d;
-      padding-bottom: 12px;
-      display: inline-block;
-      font-family: 'Space Grotesk', sans-serif;
-      letter-spacing: -0.5px;
+    .contact .mono { color: var(--rose); }
+    .contact h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; letter-spacing: -0.03em; margin: 14px 0 18px; color: #fff; max-width: 14em; position: relative; z-index: 1; }
+    .contact h2 em { color: var(--rose); }
+    .contact p { max-width: 36em; color: var(--petal); opacity: .9; position: relative; z-index: 1; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; position: relative; z-index: 1; }
+    .links a {
+      color: var(--wine); background: var(--petal); text-decoration: none;
+      padding: 11px 20px; border-radius: 999px; font-weight: 500; font-size: 0.93rem;
+      transition: background .2s, color .2s;
     }
+    .links a:hover { background: #fff; color: var(--pink); }
 
-    /* About Section */
-    .about-content {
-      background: linear-gradient(135deg, rgba(25, 35, 65, 0.8) 0%, rgba(20, 30, 55, 0.8) 100%);
-      padding: 40px;
-      border-radius: 15px;
-      box-shadow: 0 8px 32px rgba(255, 27, 109, 0.1);
-      line-height: 1.9;
-      color: #d0d0d0;
-      border: 1px solid rgba(255, 27, 109, 0.2);
-      backdrop-filter: blur(10px);
-    }
+    footer { padding: 40px 0 56px; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
-    /* Education & Experience */
-    .education, .experience {
-      background: linear-gradient(135deg, rgba(25, 35, 65, 0.9) 0%, rgba(20, 30, 55, 0.9) 100%);
-      padding: 35px;
-      border-radius: 15px;
-      margin-bottom: 25px;
-      box-shadow: 0 8px 32px rgba(255, 27, 109, 0.1);
-      border-left: 5px solid #ff1b6d;
-      border: 1px solid rgba(255, 27, 109, 0.2);
-      border-left: 5px solid #ff1b6d;
-      backdrop-filter: blur(10px);
-      transition: all 0.3s;
-    }
-
-    .education:hover, .experience:hover {
-      transform: translateX(5px);
-      box-shadow: 0 12px 40px rgba(255, 27, 109, 0.15);
-    }
-
-    .education h4, .experience h4 {
-      font-size: 1.3rem;
-      color: #ffffff;
-      margin-bottom: 8px;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-
-    .education .school, .experience .company {
-      font-weight: 600;
-      color: #ff1b6d;
-      margin-bottom: 5px;
-      font-size: 0.95rem;
-    }
-
-    .education .details, .experience .details {
-      font-size: 0.9rem;
-      color: #999;
-      margin-bottom: 12px;
-    }
-
-    .education p, .experience p {
-      color: #c0c0c0;
-      font-size: 0.95rem;
-    }
-
-    .gpa {
-      color: #ff1b6d;
-      font-weight: 700;
-      margin-top: 12px;
-      font-size: 1rem;
-    }
-
-    .honors {
-      font-size: 0.9rem;
-      color: #999;
-      margin-top: 10px;
-    }
-
-    /* Projects grid */
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 28px;
-      margin-top: 30px;
-    }
-
-    .project-card {
-      border: 1px solid rgba(255, 27, 109, 0.3);
-      border-radius: 15px;
-      padding: 30px;
-      background: linear-gradient(135deg, rgba(25, 35, 65, 0.8) 0%, rgba(20, 30, 55, 0.8) 100%);
-      transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
-      box-shadow: 0 8px 32px rgba(255, 27, 109, 0.08);
-      display: flex;
-      flex-direction: column;
-      backdrop-filter: blur(10px);
-    }
-
-    .project-card:hover {
-      transform: translateY(-12px) scale(1.02);
-      box-shadow: 0 20px 50px rgba(255, 27, 109, 0.25);
-      border-color: #ff1b6d;
-      background: linear-gradient(135deg, rgba(35, 45, 75, 0.95) 0%, rgba(25, 35, 60, 0.95) 100%);
-    }
-
-    .project-card h4 {
-      margin-bottom: 10px;
-      font-size: 1.3rem;
-      color: #ffffff;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-
-    .project-date {
-      font-size: 0.85rem;
-      color: #ff1b6d;
-      font-weight: 600;
-      margin-bottom: 18px;
-      letter-spacing: 0.5px;
-    }
-
-    .project-card p {
-      font-size: 0.95rem;
-      color: #b5b5b5;
-      margin-bottom: 12px;
-      flex-grow: 1;
-      line-height: 1.7;
-    }
-
-    /* Skills Section */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 25px;
-      margin-top: 30px;
-    }
-
-    .skill-category {
-      background: linear-gradient(135deg, rgba(25, 35, 65, 0.8) 0%, rgba(20, 30, 55, 0.8) 100%);
-      padding: 28px;
-      border-radius: 15px;
-      box-shadow: 0 8px 32px rgba(255, 27, 109, 0.08);
-      border-top: 4px solid #ff1b6d;
-      border: 1px solid rgba(255, 27, 109, 0.2);
-      border-top: 4px solid #ff1b6d;
-      backdrop-filter: blur(10px);
-      transition: all 0.3s;
-    }
-
-    .skill-category:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 40px rgba(255, 27, 109, 0.15);
-    }
-
-    .skill-category h4 {
-      color: #ffffff;
-      margin-bottom: 15px;
-      font-size: 1.15rem;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-
-    .skill-category p {
-      color: #b5b5b5;
-      font-size: 0.9rem;
-      line-height: 1.8;
-    }
-
-    /* Leadership & Activities */
-    .leadership-item {
-      background: linear-gradient(135deg, rgba(25, 35, 65, 0.8) 0%, rgba(20, 30, 55, 0.8) 100%);
-      padding: 25px;
-      border-radius: 15px;
-      margin-bottom: 18px;
-      box-shadow: 0 8px 32px rgba(255, 27, 109, 0.08);
-      border-left: 5px solid #ff1b6d;
-      border: 1px solid rgba(255, 27, 109, 0.2);
-      border-left: 5px solid #ff1b6d;
-      backdrop-filter: blur(10px);
-      transition: all 0.3s;
-    }
-
-    .leadership-item:hover {
-      transform: translateX(5px);
-      box-shadow: 0 12px 40px rgba(255, 27, 109, 0.15);
-    }
-
-    .leadership-item h4 {
-      color: #ffffff;
-      margin-bottom: 8px;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-
-    .leadership-item .role {
-      color: #ff1b6d;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .leadership-item .dates {
-      font-size: 0.85rem;
-      color: #888;
-    }
-
-    /* Links and Contact */
-    a {
-      color: #ff1b6d;
-      text-decoration: none;
-      transition: all 0.3s;
-      position: relative;
-    }
-
-    a:hover {
-      color: #ff5a93;
-    }
-
-    a::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: #ff1b6d;
-      transition: width 0.3s;
-    }
-
-    a:hover::after {
-      width: 100%;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 50px 20px;
-      font-size: 0.9rem;
-      color: #666;
-      border-top: 2px solid #ff1b6d;
-      margin-top: 100px;
-      background: rgba(10, 14, 39, 0.5);
-    }
-
-    footer a {
-      color: #ff1b6d;
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      header {
-        flex-direction: column;
-        gap: 15px;
-        padding: 15px;
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      header .wrap { flex-wrap: wrap; height: auto; padding-top: 12px; }
+      nav {
+        order: 3; width: calc(100% + 56px); margin: 10px -28px 0; padding: 0 28px 12px;
+        overflow-x: auto; gap: 8px; scrollbar-width: none;
       }
-
-      header h1 {
-        font-size: 1.2rem;
-      }
-
-      nav a {
-        margin-left: 10px;
-        font-size: 0.8rem;
-      }
-
-      .hero {
-        flex-direction: column;
-        padding: 60px 20px;
-        gap: 30px;
-      }
-
-      .hero-text h2 {
-        font-size: 2.2rem;
-      }
-
-      .hero-img {
-        width: 150px;
-        height: 150px;
-      }
-
-      section {
-        margin: 80px auto;
-      }
-
-      section h3 {
-        font-size: 1.8rem;
-      }
-
-      .projects {
-        grid-template-columns: 1fr;
-      }
-
-      .skill-category {
-        grid-template-columns: 1fr;
-      }
+      nav::-webkit-scrollbar { display: none; }
+      nav a { flex: none; padding: 6px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 0.85rem; }
+      nav a.btn { display: none; }
+      .logo { line-height: 40px; }
+      .hdr-resume { display: inline-block !important; }
+      section { padding: 52px 0; scroll-margin-top: 90px; }
+      .hero { padding: 40px 0 20px; }
+      .hero-grid, .about { grid-template-columns: 1fr; }
+      .portrait { order: -1; width: 240px; }
+      .skills, .fun { grid-template-columns: 1fr 1fr; }
+      .skill:nth-child(2) { border-right: none; }
+      .skill:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .proj.feature { grid-column: auto; }
+      .job { grid-template-columns: 1fr; gap: 4px; }
+      .lead-row { grid-template-columns: 1fr; gap: 4px; }
+      .lead-row .dates { text-align: left; }
+      .contact { padding: 44px 28px; }
     }
-
-    /* Smooth scrolling */
-    html {
-      scroll-behavior: smooth;
-    }
-
-    /* Selection color */
-    ::selection {
-      background: #ff1b6d;
-      color: #ffffff;
+    @media (max-width: 520px) {
+      .stats { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+      .stat { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .stat:nth-child(2n) { border-right: none; }
+      .stat:nth-last-child(-n+2) { border-bottom: none; }
+      .fun { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: 1fr 1fr; }
+      .skill { padding: 20px 16px; }
+      .skill li { font-size: 0.86rem; }
+      .portrait .tag { left: -8px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <header>
-    <h1>ELAINA LUTZ</h1>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#leadership">Leadership</a>
-      <a href="#contact">Contact</a>
-      <a href="Elaina_Lutz_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </nav>
+    <div class="wrap">
+      <a class="logo" href="#top">ellie lutz<span>.</span></a>
+      <a class="hdr-resume" href="Elaina_Lutz_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#fun">Fun</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="Elaina_Lutz_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </nav>
+    </div>
   </header>
 
   <!-- Hero -->
-  <div class="hero">
-    <img src="github - 1 of 1.jpeg" alt="Photo of Elaina Lutz" class="hero-img">
-    <div class="hero-text">
-      <h2>Hey, I'm Ellie</h2>
-      <div class="tagline">Electrical & Computer Engineering | Temple University</div>
-      <p>
-        Passionate about clean energy, space exploration, and solving real-world engineering challenges through innovation. I combine technical depth in power systems, embedded systems, and software engineering with hands-on experience from Fortune 500 internships and cutting-edge research.
-      </p>
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow mono">ELECTRICAL &amp; COMPUTER ENGINEERING · TEMPLE '28</div>
+          <h1>Hi, I'm<br><em>Ellie Lutz</em>!</h1>
+          <p class="lede">
+            I work where <strong>power systems</strong>, <strong>embedded hardware</strong>, and <strong>machine learning</strong> meet,
+            from nuclear plant switchgear to biofilm image classifiers. Next summer I'm joining <strong>Texas Instruments</strong>
+            as a product engineering intern. I care about clean energy, space exploration, and helping the next class of
+            engineers get their footing.
+          </p>
+          <div class="stats">
+            <div class="stat"><b>3.99</b><span>GPA</span></div>
+            <div class="stat"><b>TI</b><span>Summer '27</span></div>
+            <div class="stat"><b>2×</b><span>Constellation</span></div>
+            <div class="stat"><b>NEDC</b><span>ML engineer</span></div>
+          </div>
+        </div>
+        <div class="portrait">
+          <img src="github - 1 of 1.jpeg" alt="Photo of Elaina Lutz">
+        </div>
+      </div>
+
+      <svg class="trace" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
+        <path class="b" d="M0 45 H1000"/>
+        <path class="a" d="M0 45 C40 45 50 15 80 15 S120 75 160 75 S200 15 240 15 S280 75 320 75 S350 45 380 45 H440 L455 45 L470 8 L485 82 L500 45 H560 L560 20 H620 L620 70 H680 L680 20 H740 L740 70 H800 L800 45 C830 45 840 25 870 25 S910 65 940 65 S980 45 1000 45"/>
+      </svg>
     </div>
   </div>
 
-  <!-- About -->
+  <!-- About + Education -->
   <section id="about">
-    <h3>About</h3>
-    <div class="about-content">
-      <p>
-        I'm a driven Electrical and Computer Engineering student at Temple University with a passion for applying creative problem-solving to complex technical challenges. Through internships at Constellation Energy's Crane Clean Energy Center, I've developed expertise in power systems, equipment verification, and plant operations—skills directly applicable to grid reliability and clean energy infrastructure.
-      </p>
-      <p style="margin-top: 15px;">
-        Beyond the classroom, I'm developing cutting-edge machine learning solutions for biomedical applications at the Neural Engineering Data Consortium, mentoring aspiring engineers, and leading initiatives at IEEE and professional engineering organizations. I thrive at the intersection of rigorous technical execution and creative innovation.
-      </p>
-    </div>
-  </section>
-
-  <!-- Education -->
-  <section id="education">
-    <h3>Education</h3>
-    <div class="education">
-      <h4>Bachelor of Science in Electrical and Computer Engineering</h4>
-      <div class="school">Temple University – College of Engineering</div>
-      <div class="details">Expected Graduation: May 2028 | Philadelphia, PA</div>
-      <div class="gpa">GPA: 3.99/4.00</div>
-      <div class="honors">
-        <strong>Honors:</strong> Dean's List (Fall 2024, Spring 2025, Fall 2025, Spring 2026) • Provost's Tuition Scholarship • Honors Program
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num mono">01</span>
+        <h2>About <em>me</em></h2>
+        <svg class="rule" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 H160 L168 1 L176 13 L184 1 L192 13 L200 1 L208 13 L216 7 H400"/></svg>
       </div>
-      <div style="margin-top: 15px; color: #999; font-size: 0.9rem;">
-        <strong>Relevant Coursework:</strong> Power Electronics, Digital Circuit Design, Signals and Systems, Computation II
+      <div class="about">
+        <div>
+          <p>
+            I'm an Electrical and Computer Engineering student at Temple University. I came in as undeclared engineering,
+            went to an IEEE soldering workshop in my first month, and switched to ECE that week.
+          </p>
+          <p>
+            Two summers at Constellation Energy's Crane Clean Energy Center taught me how much rigor sits behind a reliable grid:
+            breaker refurbishment, inverter verification, and aging management programs. During the school year I lead
+            biofilm image analysis work at the Neural Engineering Data Consortium, building the ML pipelines and diagnostic tools
+            that let researchers go from raw images to trained models. In summer 2027 I'll be in Dallas with Texas Instruments
+            on the Product Engineering team.
+          </p>
+          <p>
+            I also mentor Computation I students, helped found Temple's IEEE WIE and PES branches, and I'm interested in eventually pursuing a PhD.
+          </p>
+        </div>
+        <div class="card edu">
+          <span class="mono" style="color: var(--pink);">EDUCATION</span>
+          <h3>B.S. Electrical &amp; Computer Engineering</h3>
+          <div class="school">Temple University, College of Engineering</div>
+          <div class="meta">Electrical concentration · Expected May 2028 · Philadelphia, PA</div>
+          <div class="gpa mono">GPA 3.99 / 4.00</div>
+          <dl>
+            <dt>Honors</dt>
+            <dd>Honors Program · Provost's Tuition Scholarship · Dean's List (Fall 2024 – Spring 2026)</dd>
+            <dt>Relevant coursework</dt>
+            <dd>Power Electronics · Signals &amp; Systems · Microprocessors (AVR) · Digital Circuit Design · Circuits II · Data Structures &amp; Algorithms (Computation II)</dd>
+          </dl>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Experience -->
   <section id="experience">
-    <h3>Experience</h3>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num mono">02</span>
+        <h2>Experience</h2>
+        <svg class="rule" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 H160 L168 1 L176 13 L184 1 L192 13 L200 1 L208 13 L216 7 H400"/></svg>
+      </div>
 
-    <div class="experience">
-      <h4>Software Engineer</h4>
-      <div class="company">Neural Engineering Data Consortium</div>
-      <div class="details">August 2026 – Present | Philadelphia, PA</div>
-      <p>Develop machine learning tools for biofilm image analysis, build automated training pipelines and biostatistics programs, create turn-key scripts for model training, and architect web-based diagnostic applications. Contributing to cutting-edge research at the intersection of AI and biomedical engineering.</p>
+      <div class="timeline">
+        <div class="job">
+          <div class="when mono">Summer 2027<br><span class="pill">incoming</span></div>
+          <div>
+            <h3>Product Engineering Intern</h3>
+            <div class="org">Texas Instruments · Dallas, TX</div>
+            <p>Joining TI's Product Engineering team for summer 2027.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="when mono">Spring 2027<br><span class="pill">incoming</span></div>
+          <div>
+            <h3>Diamond Peer Teacher, Computation I</h3>
+            <div class="org">Temple University · Diamond Peer Teachers Program</div>
+            <p>Selected to peer-teach Engineering Computation I (ECE 1111) alongside faculty mentor Dr. Picone, supporting first-year engineers as they learn to program.</p>
+          </div>
+        </div>
+
+        <div class="job now">
+          <div class="when mono">Aug 2026 – Present<br><span class="pill">current</span></div>
+          <div>
+            <h3>Software Engineer</h3>
+            <div class="org">Neural Engineering Data Consortium · Philadelphia, PA</div>
+            <p>Lead the biofilm image analysis project: building ML tools that classify biofilm images and identify bacteria types and composition. Develop turn-key training pipelines that take annotated datasets to trained models, write biostatistics programs, and run training jobs on a Slurm-managed compute cluster. Working toward a web app where researchers upload images and get diagnostic predictions.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="when mono">Jun – Aug 2026</div>
+          <div>
+            <h3>Programs &amp; CMO Electrical Engineering Intern</h3>
+            <div class="org">Constellation Energy · Crane Clean Energy Center · Middletown, PA</div>
+            <p>Led the verification workflow for breaker refurbishment and replacement, coordinating across site departments to keep work compliant with equipment protocols, and documented findings in technical reports. Supported aging management programs for regulatory compliance and equipment reliability.</p>
+          </div>
+        </div>
+
+        <div class="job now">
+          <div class="when mono">Dec 2025 – Present<br><span class="pill">current</span></div>
+          <div>
+            <h3>Engineering Computation I Peer Mentor</h3>
+            <div class="org">Temple University College of Engineering</div>
+            <p>Work closely with an assigned group of students, grading code for correctness, efficiency, and analytical rigor, and giving structured feedback on testable code and computational problem-solving.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="when mono">Aug – Dec 2025</div>
+          <div>
+            <h3>Introduction to Engineering Teaching Assistant</h3>
+            <div class="org">Temple University College of Engineering</div>
+            <p>Helped first-year students with technical problem-solving and assignment verification, and held weekly office hours on systems-based design thinking.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="when mono">Jun – Aug 2025</div>
+          <div>
+            <h3>Strategic Electrical Engineering Intern</h3>
+            <div class="org">Constellation Energy · Crane Clean Energy Center · Middletown, PA</div>
+            <p>Performed inverter ID verification and asset management ahead of operational restart. Conducted plant walkdowns to assess equipment readiness and analyzed electrical loading data for safe operations.</p>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <div class="experience">
-      <h4>Engineering Computation I Peer Mentor</h4>
-      <div class="company">Temple University College of Engineering</div>
-      <div class="details">December 2025 – Present</div>
-      <p>Evaluate and grade student submissions for code correctness, algorithmic efficiency, and analytical rigor. Provide structured feedback on testable code practices and computational problem-solving, helping emerging engineers develop strong technical foundations.</p>
-    </div>
-
-    <div class="experience">
-      <h4>Introduction to Engineering Teaching Assistant</h4>
-      <div class="company">Temple University College of Engineering</div>
-      <div class="details">August 2025 – December 2025</div>
-      <p>Assisted first-year engineering students with technical problem-solving and assignment verification. Conducted weekly office hours providing guidance on systems-based design thinking and engineering fundamentals.</p>
-    </div>
-
-    <div class="experience">
-      <h4>Programs & CMO Electrical Engineering Intern</h4>
-      <div class="company">Constellation Energy – Crane Clean Energy Center</div>
-      <div class="details">June 2026 – August 2026 | Middletown, PA</div>
-      <p>Led verification workflow for breaker refurbishment and replacement operations, coordinating across site departments to ensure compliance with equipment protocols and documenting findings in technical reports. Assisted with aging management programs to ensure regulatory compliance and equipment reliability for safe, efficient plant operations.</p>
-    </div>
-
-    <div class="experience">
-      <h4>Strategic Electrical Engineering Intern</h4>
-      <div class="company">Constellation Energy – Crane Clean Energy Center</div>
-      <div class="details">June 2025 – August 2025 | Middletown, PA</div>
-      <p>Performed inverter ID verification and asset management, validating equipment prior to operational restart. Conducted plant walkdowns to assess equipment readiness and analyzed electrical loading data for safe plant operations. Supported critical infrastructure reliability and operational excellence.</p>
-    </div>
-
   </section>
 
   <!-- Projects -->
   <section id="projects">
-    <h3>Projects</h3>
-    <div class="projects">
-
-      <div class="project-card">
-        <h4>Arcade Game Engine</h4>
-        <div class="project-date">April 2026</div>
-        <p>
-          Built a distributed game platform with Python and C++ servers communicating via TCP/JSON, featuring custom data structures optimized for performance and memory efficiency.
-        </p>
-        <p>
-          Developed Pygame client with real-time chat and game browsing UI, engineered polymorphic serialization for flexible wire formats, debugged complex network communication, and implemented player state synchronization across remote connections.
-        </p>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num mono">03</span>
+        <h2>Selected <em>projects</em></h2>
+        <svg class="rule" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 H160 L168 1 L176 13 L184 1 L192 13 L200 1 L208 13 L216 7 H400"/></svg>
       </div>
 
-      <div class="project-card">
-        <h4>Temperature Detector Circuit</h4>
-        <div class="project-date">December 2025</div>
-        <p>
-          Designed and implemented an analog temperature detection circuit using a thermistor, MOSFET, potentiometer, and LED to indicate temperature changes.
-        </p>
-        <p>
-          Simulated circuit performance in NI Multisim and validated results through hardware testing and calibration using breadboard prototyping and multimeter measurements.
-        </p>
-      </div>
+      <div class="projects">
+        <article class="proj feature">
+          <div class="top mono"><span class="idx">P.01</span><span>ECE 3822 · Team MOSFET</span></div>
+          <h3>Multiplayer Virtual Arcade</h3>
+          <p>A distributed game platform with a Python platform server and a C++ game server talking over TCP/JSON. Built custom data structures for speed and memory (hash table, BST, min-heap, Bloom filter, sparse matrix), a Pygame client with real-time chat and game browsing, polymorphic serialization for flexible wire formats, and player-state sync across remote connections.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">TCP / JSON</span><span class="chip">Pygame</span><span class="chip">Data structures</span></div>
+        </article>
 
-      <div class="project-card">
-        <h4>Wind Turbine Analysis</h4>
-        <div class="project-date">June 2025</div>
-        <p>
-          Collected and cleaned large datasets of wind speed measurements for performance evaluation under varied conditions.
-        </p>
-        <p>
-          Developed MATLAB and Excel simulation models to evaluate wind turbine efficiency under varying environmental conditions, applying mathematical modeling to renewable energy systems.
-        </p>
-      </div>
+        <article class="proj">
+          <div class="top mono"><span class="idx">P.02</span><span>Fall 2026</span></div>
+          <h3>ECG Filter Design</h3>
+          <p>Designed a custom frequency response H(jω) in MATLAB to clean noisy ECG recordings, for Signals &amp; Systems.</p>
+          <div class="chips"><span class="chip">MATLAB</span><span class="chip">Filter design</span><span class="chip">DSP</span></div>
+        </article>
 
-      <div class="project-card">
-        <h4>Micro:bit Incubator</h4>
-        <div class="project-date">November 2024</div>
-        <p>
-          Designed and built a temperature-controlled incubator system for regulated experimental environments.
-        </p>
-        <p>
-          Programmed a Micro:bit microcontroller to monitor temperature sensors in real-time and automatically switch the heating element on and off when readings moved outside the target range using embedded systems programming.
-        </p>
-      </div>
+        <article class="proj">
+          <div class="top mono"><span class="idx">P.03</span><span>Fall 2026</span></div>
+          <h3>Hidden Message Recovery</h3>
+          <p>Uncovered a voice message hidden inside a WAV file for Signals &amp; Systems. Found it in the spectrum with FFTs and spectrograms, then recovered it in MATLAB by demodulating (mixing and low-pass filtering).</p>
+          <div class="chips"><span class="chip">MATLAB</span><span class="chip">Demodulation</span><span class="chip">FFT</span></div>
+        </article>
 
-      <div class="project-card">
-        <h4>Rocket Equation Project</h4>
-        <div class="project-date">April 2025</div>
-        <p>
-          Derived and explained Tsiolkovsky's rocket equation step-by-step, connecting mathematical formulation to physical propulsion applications in space exploration.
-        </p>
-        <p>
-          Demonstrated mastery of orbital mechanics and aerospace engineering fundamentals through rigorous mathematical analysis.
-        </p>
-      </div>
+        <article class="proj">
+          <div class="top mono"><span class="idx">P.04</span><span>In progress</span></div>
+          <h3>Securing the Spacecraft Command Link</h3>
+          <p>Semester-long technical paper on the hardware limits of telecommand authentication: cryptographic protection versus the power, area, and radiation constraints of space-qualified electronics.</p>
+          <div class="chips"><span class="chip">Space systems</span><span class="chip">Hardware security</span><span class="chip">Research</span></div>
+        </article>
 
+        <article class="proj">
+          <div class="top mono"><span class="idx">P.05</span><span>Digital Circuit Design</span></div>
+          <h3>FPGA Digital Piano</h3>
+          <p>A playable digital piano on a DE10-Lite FPGA, written in SystemVerilog with FSM control, integrated modules, and ModelSim simulation.</p>
+          <div class="chips"><span class="chip">SystemVerilog</span><span class="chip">FPGA</span><span class="chip">ModelSim</span></div>
+        </article>
+
+        <article class="proj">
+          <div class="top mono"><span class="idx">P.06</span><span>ECE 2342</span></div>
+          <h3>Musical Light Show</h3>
+          <p>An analog circuit that makes LEDs dance to music: op-amp filters split the audio into bands, peak detectors track each band, and BJT drivers light the LEDs.</p>
+          <div class="chips"><span class="chip">Op-amps</span><span class="chip">BJTs</span><span class="chip">Analog design</span></div>
+        </article>
+
+        <article class="proj">
+          <div class="top mono"><span class="idx">P.07</span><span>Dec 2025</span></div>
+          <h3>Temperature Detector Circuit</h3>
+          <p>Analog temperature indicator using a thermistor, MOSFET, potentiometer, and LED. Simulated in NI Multisim, then prototyped, tested, and calibrated on a breadboard.</p>
+          <div class="chips"><span class="chip">Multisim</span><span class="chip">MOSFETs</span><span class="chip">Prototyping</span></div>
+        </article>
+
+        <article class="proj">
+          <div class="top mono"><span class="idx">P.08</span><span>Jun 2025</span></div>
+          <h3>Wind Turbine Analysis</h3>
+          <p>Collected and cleaned large wind-speed datasets, then built MATLAB and Excel models to evaluate turbine efficiency across environmental conditions.</p>
+          <div class="chips"><span class="chip">MATLAB</span><span class="chip">Renewables</span><span class="chip">Data analysis</span></div>
+        </article>
+
+        <article class="proj">
+          <div class="top mono"><span class="idx">P.09</span><span>Apr 2025</span></div>
+          <h3>Rocket Equation Derivation</h3>
+          <p>Derived Tsiolkovsky's rocket equation step by step and connected the math to real propulsion and space-exploration applications.</p>
+          <div class="chips"><span class="chip">Orbital mechanics</span><span class="chip">Math modeling</span></div>
+        </article>
+
+        <article class="proj">
+          <div class="top mono"><span class="idx">P.10</span><span>Nov 2024</span></div>
+          <h3>Micro:bit Incubator</h3>
+          <p>Temperature-controlled incubator. A Micro:bit reads sensors in real time and switches the heater whenever readings leave the target range.</p>
+          <div class="chips"><span class="chip">Embedded</span><span class="chip">Control</span><span class="chip">Micro:bit</span></div>
+        </article>
+      </div>
     </div>
   </section>
 
   <!-- Skills -->
   <section id="skills">
-    <h3>Skills</h3>
-    <div class="skills-grid">
-      <div class="skill-category">
-        <h4>Programming & Software</h4>
-        <p>Python, C/C++, MATLAB, Linux/Unix Command Line, NumPy, Matplotlib, Bash, GitHub, VS Code, EMACS, AWS, Slurm</p>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num mono">04</span>
+        <h2>Toolkit</h2>
+        <svg class="rule" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 H160 L168 1 L176 13 L184 1 L192 13 L200 1 L208 13 L216 7 H400"/></svg>
       </div>
-
-      <div class="skill-category">
-        <h4>Engineering Tools</h4>
-        <p>NI Multisim, KiCad, AutoCAD, Inventor 2025, draw.io, Scopy, Microsoft Office Suite</p>
-      </div>
-
-      <div class="skill-category">
-        <h4>Hardware & Electronics</h4>
-        <p>Circuit Design & Breadboard Prototyping, Embedded Systems (Arduino, Micro:bit), Test & Measurement (Oscilloscopes, Multimeters), Soldering & PCB Assembly</p>
+      <div class="skills">
+        <div class="skill">
+          <h3 class="mono">Languages</h3>
+          <ul><li>Python</li><li>C / C++</li><li>MATLAB</li><li>SystemVerilog</li><li>AVR Assembly</li><li>Bash</li></ul>
+        </div>
+        <div class="skill">
+          <h3 class="mono">Software &amp; Compute</h3>
+          <ul><li>Git &amp; GitHub</li><li>Linux / Unix</li><li>Slurm clusters</li><li>AWS</li><li>NumPy · Matplotlib</li><li>VS Code · EMACS</li></ul>
+        </div>
+        <div class="skill">
+          <h3 class="mono">Design Tools</h3>
+          <ul><li>NI Multisim</li><li>KiCad</li><li>ModelSim</li><li>Atmel Studio</li><li>AutoCAD · Inventor</li><li>draw.io</li></ul>
+        </div>
+        <div class="skill">
+          <h3 class="mono">Lab &amp; Hardware</h3>
+          <ul><li>Breadboard prototyping</li><li>Soldering &amp; PCB assembly</li><li>Oscilloscopes · multimeters</li><li>Analog Discovery · Scopy</li><li>FPGA (DE10-Lite)</li><li>Arduino · Micro:bit</li></ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Leadership & Activities -->
+  <!-- Leadership -->
   <section id="leadership">
-    <h3>Leadership</h3>
-
-    <div class="leadership-item">
-      <h4>Eta Kappa Nu (HKN) – IEEE Honor Society</h4>
-      <div class="dates">April 2026 – Present</div>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num mono">05</span>
+        <h2>Leadership</h2>
+        <svg class="rule" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 H160 L168 1 L176 13 L184 1 L192 13 L200 1 L208 13 L216 7 H400"/></svg>
+      </div>
+      <div class="lead">
+        <div class="lead-row">
+          <h3>Eta Kappa Nu (HKN), Iota Sigma Chapter</h3>
+          <div class="role">Corresponding Secretary<small>Inducted April 2026</small></div>
+          <div class="dates mono">Oct 2026 – Present</div>
+        </div>
+        <div class="lead-row">
+          <h3>IEEE Power &amp; Energy Society (PES)</h3>
+          <div class="role">Marketing Director<small>Founding member of Temple's branch</small></div>
+          <div class="dates mono">Mar 2026 – Present</div>
+        </div>
+        <div class="lead-row">
+          <h3>Theta Tau Professional Engineering Fraternity</h3>
+          <div class="role">Treasurer</div>
+          <div class="dates mono">Jan 2026 – Present</div>
+        </div>
+        <div class="lead-row">
+          <h3>IEEE Women in Engineering (WIE)</h3>
+          <div class="role">Marketing Chair<small>Founding member of Temple's branch</small></div>
+          <div class="dates mono">Sep 2025 – Present</div>
+        </div>
+        <div class="lead-row">
+          <h3>Institute of Electrical and Electronics Engineers (IEEE)</h3>
+          <div class="role">Member</div>
+          <div class="dates mono">Sep 2024 – Present</div>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="leadership-item">
-      <h4>Power and Energy Society (PES), IEEE Branch</h4>
-      <div class="role">Marketing Director</div>
-      <div class="dates">March 2026 – Present | Philadelphia, PA</div>
+  <!-- Off the clock -->
+  <section id="fun">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num mono">06</span>
+        <h2>Off the <em>clock</em></h2>
+        <svg class="rule" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 H160 L168 1 L176 13 L184 1 L192 13 L200 1 L208 13 L216 7 H400"/></svg>
+      </div>
+      <div class="fun">
+        <div class="fun-card">
+          <div class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M12 3 L16 13 M24 3 L20 13"/><circle cx="18" cy="22" r="9"/><circle class="fill" cx="18" cy="22" r="4.5"/></svg></div>
+          <h3>Rocky Run finisher</h3>
+        </div>
+        <div class="fun-card">
+          <div class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M10 30 V17 A8 8 0 0 1 26 17 V30"/><path d="M7 30 H13 M23 30 H29"/><circle class="fill" cx="12" cy="20" r="1.3"/><circle class="fill" cx="24" cy="20" r="1.3"/><circle class="fill" cx="13.5" cy="13" r="1.3"/><circle class="fill" cx="22.5" cy="13" r="1.3"/></svg></div>
+          <h3>Horseback riding</h3>
+        </div>
+        <div class="fun-card">
+          <div class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 15 q3.5 -4 7 0 t7 0 t7 0 t7 0"/><path d="M4 22 q3.5 -4 7 0 t7 0 t7 0 t7 0"/><path d="M4 29 q3.5 -4 7 0 t7 0 t7 0 t7 0"/><circle class="fill" cx="26" cy="7" r="3"/></svg></div>
+          <h3>Club swim team</h3>
+        </div>
+        <div class="fun-card">
+          <div class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="12" rx="11" ry="5"/><path d="M7 12 V24 A11 5 0 0 0 29 24 V12"/><ellipse class="fill" cx="18" cy="12" rx="5" ry="2.2"/></svg></div>
+          <h3>Sushi enthusiast</h3>
+        </div>
+      </div>
     </div>
-
-    <div class="leadership-item">
-      <h4>Women in Engineering (WIE), IEEE Branch</h4>
-      <div class="role">Marketing Chair</div>
-      <div class="dates">September 2025 – Present | Philadelphia, PA</div>
-    </div>
-
-    <div class="leadership-item">
-      <h4>Theta Tau – Professional Engineering Fraternity</h4>
-      <div class="role">Treasurer</div>
-      <div class="dates">January 2026 – Present | Philadelphia, PA</div>
-    </div>
-
-    <div class="leadership-item">
-      <h4>Institute of Electrical and Electronics Engineers (IEEE)</h4>
-      <div class="role">Member</div>
-      <div class="dates">September 2024 – Present | Philadelphia, PA</div>
-    </div>
-
   </section>
 
   <!-- Contact -->
   <section id="contact">
-    <h3>Connect</h3>
-    <div class="about-content">
-      <p>
-        Always interested in connecting with mentors, collaborators, and fellow engineers. Let's talk!
-      </p>
-      <p style="margin-top: 20px;">
-        <strong style="color: #ff1b6d;">Email:</strong> <a href="mailto:elaina.lutz@temple.edu">elaina.lutz@temple.edu</a> | 
-        <strong style="color: #ff1b6d;">Phone:</strong> (484) 681-0820<br>
-        <strong style="color: #ff1b6d;">GitHub:</strong> <a href="https://github.com/elaina-lutz" target="_blank">github.com/elaina-lutz</a> | 
-        <strong style="color: #ff1b6d;">LinkedIn:</strong> <a href="https://www.linkedin.com/in/elaina-lutz" target="_blank">linkedin.com/in/elaina-lutz</a>
-      </p>
+    <div class="wrap">
+      <div class="contact">
+        <span class="mono">07 — SAY HI</span>
+        <h2>Connect with <em>me</em>!</h2>
+        <p>I'm always glad to connect with mentors, research groups, collaborators, and fellow engineers.</p>
+        <div class="links">
+          <a href="mailto:elaina.lutz@temple.edu">elaina.lutz@temple.edu</a>
+          <a href="https://www.linkedin.com/in/elaina-lutz" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/elaina-lutz" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="Elaina_Lutz_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
-    <p>© 2025 Elaina Lutz. Designed with care. <a href="Elaina_Lutz_Resume.pdf" target="_blank">Download Resume</a></p>
+    <div class="wrap mono">
+      <span>© 2026 Elaina Lutz</span>
+      <span>Designed &amp; built in Philadelphia</span>
+    </div>
   </footer>
 
 </body>
